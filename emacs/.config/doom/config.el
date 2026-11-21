@@ -404,6 +404,55 @@ times `my/org-latex-preview-magnify', tracking buffer text zoom."
 ;; org-journal entry used.
 (map! :leader "n j j" (cmd! (org-capture nil "j")))
 
+;; --- Redacted view -----------------------------------------------------------
+;; `redacted-mode' leaves the buffer text intact and swaps displayed glyphs via
+;; `buffer-display-table'.  Its table stops at the highest Lu/Ll code point
+;; (U+1E943), so emoji, CJK Extension B and tag characters would display in the
+;; clear; give the table a default glyph for every remaining code point.  The
+;; stock mode also nils `buffer-display-table' on exit, dropping whatever
+;; another mode (e.g. `whitespace-mode') installed, so save and restore it.
+(use-package! redacted
+  :commands redacted-mode
+  :init
+  (declare-function redacted-mode "redacted")
+  (declare-function org-capture-get "org-capture")
+  (defvar redacted-mode)
+  (defvar redacted-mode-table)
+  (defvar redacted-mode--max-letter-char-code)
+  (defun my/redacted-journal-capture ()
+    "Mask the buffer opened by the \"j\" journal capture template."
+    (when (equal "j" (org-capture-get :key t))
+      (redacted-mode +1)))
+  (add-hook 'org-capture-mode-hook #'my/redacted-journal-capture)
+  :config
+  ;; In Emacs 31 `t' as the RANGE of `set-char-table-range' means every
+  ;; character (overwriting the table's own entries), while `nil' means the
+  ;; fallback value.  Extend the explicit range instead, so the computed
+  ;; entries for spaces, newlines and lower-case letters stay intact.
+  (set-char-table-range redacted-mode-table
+                        (cons (1+ redacted-mode--max-letter-char-code) #x10FFFF)
+                        [?\u2586])
+
+  (defvar-local my/redacted--previous-display-table nil
+    "Display table active before `redacted-mode' was enabled.")
+
+  (defun my/redacted--toggle (orig &rest args)
+    "Around ORIG (`redacted-mode'), preserve `buffer-display-table'."
+    (let ((was-on redacted-mode)
+          (saved buffer-display-table))
+      (prog1 (apply orig args)
+        (cond ((and (not was-on) redacted-mode)
+               (setq my/redacted--previous-display-table saved))
+              ((and was-on (not redacted-mode))
+               (setq buffer-display-table my/redacted--previous-display-table
+                     my/redacted--previous-display-table nil))
+              ((and (not was-on) (not redacted-mode))
+               (setq buffer-display-table saved))))))
+  (advice-add 'redacted-mode :around #'my/redacted--toggle))
+
+(map! :leader
+      :desc "Redacted view" "t x" #'redacted-mode)
+
 ;; --- Org packages ------------------------------------------------------------
 
 (use-package! org-habit
