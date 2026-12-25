@@ -36,6 +36,40 @@ let
         '')
       ];
     };
+
+  # Epic Games Launcher — official native Linux AppImage (Preview).
+  # To bump: `curl -sI` the following URL and follow the `location:` redirect
+  # to the /Builds/EGLv2/<version>/Linux/ AppImage, then update version + hash.
+  #   https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncher-x86_64.AppImage
+  epicGamesLauncher =
+    let
+      version = "0.139.0+g4a988bb";
+      src = pkgs.fetchurl {
+        url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.139.0%2Bg4a988bb/Linux/EpicGamesLauncher-x86_64.AppImage";
+        hash = "sha256-eHcryG8aTHtQbHEnKHfMn03povXDGllctU33U+fRe1M=";
+      };
+      app = pkgs.appimageTools.wrapType2 {
+        pname = "epic-games-launcher";
+        inherit version src;
+      };
+      extracted = pkgs.appimageTools.extract {
+        pname = "epic-games-launcher";
+        inherit version src;
+      };
+    in
+    pkgs.symlinkJoin {
+      name = "epic-games-launcher-${version}";
+      paths = [
+        app
+        (pkgs.runCommand "epic-games-launcher-desktop-entry" { } ''
+          mkdir -p $out/share/applications $out/share/icons
+          cp ${extracted}/usr/share/applications/epic-games-launcher.desktop $out/share/applications/
+          substituteInPlace $out/share/applications/epic-games-launcher.desktop \
+            --replace-fail 'Exec=EpicGamesLauncher %u' 'Exec=epic-games-launcher %u'
+          cp -r ${extracted}/usr/share/icons/hicolor $out/share/icons
+        '')
+      ];
+    };
 in
 {
   environment.systemPackages = with pkgs; [
@@ -64,6 +98,9 @@ in
 
     # OpenCode
     opencodeDev
+
+    # Gaming
+    epicGamesLauncher
 
     # Hardware monitoring and graphics
     mangohud vulkan-tools libva-utils lm_sensors
