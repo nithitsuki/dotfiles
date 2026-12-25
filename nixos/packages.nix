@@ -63,7 +63,7 @@ in
     proton-vpn
 
     # OpenCode
-    opencode opencode-desktop opencodeDev
+    opencodeDev
 
     # Hardware monitoring and graphics
     mangohud vulkan-tools libva-utils lm_sensors

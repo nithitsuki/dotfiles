@@ -57,6 +57,11 @@ in
     # system-wide, including SDDM, TTYs, and KDE.
     i18n.extraLocaleSettings.LC_TIME = "en_GB.UTF-8";
     console.keyMap = "us";
+    # Keep man pages, but skip the expensive NixOS HTML manual, options JSON,
+    # package doc/ and info/ outputs. Saves ~1 GB of closure and eval time.
+    documentation.nixos.enable = false;
+    documentation.doc.enable = false;
+    documentation.info.enable = false;
 
     # Plasma 6 pulls in polkit but does not enable the setuid pkexec wrapper
     # (GNOME/Budgie/COSMIC do). Without it, privilege-escalating GUI apps such

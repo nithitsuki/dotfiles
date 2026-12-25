@@ -7,7 +7,10 @@
       url = "github:MetrolistGroup/Metrolist";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    hex.url = "github:anomalyco/hex";
+    hex = {
+      url = "github:anomalyco/hex";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, metrolist, hex, ... }: {
