@@ -1,0 +1,105 @@
+{
+  "nodes": {
+    "hex": {
+      "inputs": {
+        "home-manager": "home-manager",
+        "nixpkgs": "nixpkgs"
+      },
+      "locked": {
+        "lastModified": 1797735117,
+        "narHash": "sha256-omZE+77ysbDLXbhKorFEDodR2xaaHoiVPD669eUxRqk=",
+        "owner": "anomalyco",
+        "repo": "hex",
+        "rev": "7b17f790a2d7e36b7f3f51c9353c2e897855f9c2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anomalyco",
+        "repo": "hex",
+        "type": "github"
+      }
+    },
+    "home-manager": {
+      "inputs": {
+        "nixpkgs": [
+          "hex",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796401240,
+        "narHash": "sha256-glxniXYcE4w6t5i0SSfl2iRT1iNcT6n4J52KEZayFDA=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "d1cf0f656eb69a0d2806b8ca8c58eeaabb71de7c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "metrolist": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797731844,
+        "narHash": "sha256-lL+eBA72iI+bSL0YkrB4NVuKgn9c2lV94qGEgrrRenk=",
+        "owner": "MetrolistGroup",
+        "repo": "Metrolist",
+        "rev": "c072d10cc9a2da9adbf0e823df55ad80582d2a75",
+        "type": "github"
+      },
+      "original": {
+        "owner": "MetrolistGroup",
+        "repo": "Metrolist",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1797630458,
+        "narHash": "sha256-YUuczPj9zHlTbte2pekR56cN5hZ5B9ykGG3jCao9bEo=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "458eea23fac6699754aa45b16e705cbb3ce75ef3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-26.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "hex": "hex",
+        "metrolist": "metrolist",
+        "nixpkgs": "nixpkgs_2"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

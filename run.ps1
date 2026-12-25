@@ -85,6 +85,9 @@ $LinuxOnlyPackages = @(
     'xdg-desktop-portal', 'xdg-desktop-portal-termfilechooser'
 )
 
+# Top-level directories that are not stow packages.
+$NonStowDirs = @('nixos')
+
 $StowVersion = '2.4.1'
 $UserHome    = $env:USERPROFILE
 $RepoRoot    = $PSScriptRoot
@@ -303,7 +306,7 @@ function Select-Packages {
 
     $available = @(
         Get-ChildItem -Path $RepoRoot -Directory |
-            Where-Object { $_.Name -notlike '.*' } |
+            Where-Object { $_.Name -notlike '.*' -and $NonStowDirs -notcontains $_.Name } |
             Select-Object -ExpandProperty Name
     )
     if ($available.Count -eq 0) { throw "No stow packages found in $RepoRoot" }

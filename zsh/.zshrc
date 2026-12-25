@@ -110,7 +110,7 @@ gpg-connect-agent updatestartuptty /bye >/dev/null 2>&1
 export PATH=$PATH:/opt/rtems/7/bin
 
 # Load zsh-syntax-highlighting; should be last.
-source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh 2>/dev/null
+source /run/current-system/sw/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 export PATH="/home/nithilan/.pixi/bin:$PATH"
 
@@ -120,4 +120,4 @@ case ":${PATH}:" in *:"$HOME/.local/bin":*) ;; *) export PATH="$HOME/.local/bin:
 # Fish-like: suggestions as you type (ghost text, accept with right-arrow).
 # NOTE: zsh-autocomplete deliberately not sourced — its live menu is laggy;
 # plain compinit menu-select above plus autosuggestions is the fast setup.
-source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh 2>/dev/null
+source /run/current-system/sw/share/zsh-autosuggestions/zsh-autosuggestions.zsh

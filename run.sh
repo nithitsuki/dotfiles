@@ -31,9 +31,9 @@ echo "Dotfiles interactive setup ($PLATFORM)"
 echo "Repository: $SCRIPT_DIR"
 echo
 
-# Collect top-level stow packages, excluding hidden entries and run.sh itself.
+# Collect top-level stow packages, excluding hidden entries and the nixos tree.
 mapfile -t ALL_PACKAGES < <(
-  find . -mindepth 1 -maxdepth 1 -type d ! -name '.*' -printf '%f\n' | sort
+  find . -mindepth 1 -maxdepth 1 -type d ! -name '.*' ! -name 'nixos' -printf '%f\n' | sort
 )
 
 if [[ ${#ALL_PACKAGES[@]} -eq 0 ]]; then
@@ -93,15 +93,15 @@ for pkg in "${SELECTED[@]}"; do
 done
 
 if [[ ${#NON_KEYD[@]} -gt 0 ]]; then
-  echo "Dry run (home target): stow -n -t ~ --dotfiles ${NON_KEYD[*]}"
-  stow -n -t ~ --dotfiles "${NON_KEYD[@]}"
+  echo "Dry run (home target): stow --no-folding -n -t ~ --dotfiles ${NON_KEYD[*]}"
+  stow --no-folding -n -t ~ --dotfiles "${NON_KEYD[@]}"
 fi
 
 if [[ "$DO_KEYD" == true ]]; then
   if [[ "$PLATFORM" == "linux" ]]; then
     echo
-    echo "Dry run (system target): sudo stow -n -t / keyd"
-    sudo stow -n -t / keyd
+    echo "Dry run (system target): sudo stow --no-folding -n -t / keyd"
+    sudo stow --no-folding -n -t / keyd
   else
     echo "Skipping keyd on macOS."
   fi
@@ -115,13 +115,13 @@ if [[ ! "$apply" =~ ^[Yy]$ ]]; then
 fi
 
 if [[ ${#NON_KEYD[@]} -gt 0 ]]; then
-  echo "Applying: stow -t ~ --dotfiles ${NON_KEYD[*]}"
-  stow -t ~ --dotfiles "${NON_KEYD[@]}"
+  echo "Applying: stow --no-folding -t ~ --dotfiles ${NON_KEYD[*]}"
+  stow --no-folding -t ~ --dotfiles "${NON_KEYD[@]}"
 fi
 
 if [[ "$DO_KEYD" == true && "$PLATFORM" == "linux" ]]; then
-  echo "Applying: sudo stow -t / keyd"
-  sudo stow -t / keyd
+  echo "Applying: sudo stow --no-folding -t / keyd"
+  sudo stow --no-folding -t / keyd
 fi
 
 echo

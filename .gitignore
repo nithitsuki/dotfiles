@@ -12,3 +12,5 @@ hypryou/.config/hypryou/settings.json
 quickshell/.config/quickshell/hypr-lens/
 # iNiR shell source (installed and updated by the iNiR setup, not hand-managed)
 quickshell/.config/quickshell/inir/
+# KDE runtime state
+kde/.local/state/

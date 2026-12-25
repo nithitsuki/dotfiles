@@ -1,0 +1,28 @@
+# Copy this file to /etc/nixos/host.nix and edit the values for your machine.
+{ ... }:
+{
+  dotfiles.username = "yourname";
+
+  networking.hostName = "yourhost";
+  system.stateVersion = "26.11";
+
+  # Copy the boot loader section from nixos-generate-config's configuration.nix
+  # here, for example for UEFI GRUB:
+  # boot.loader.grub = {
+  #   enable = true;
+  #   device = "nodev";
+  #   efiSupport = true;
+  #   useOSProber = true;
+  # };
+  # boot.loader.efi.canTouchEfiVariables = true;
+
+  # Optional overrides:
+  # dotfiles.homeDirectory = "/home/yourname";
+  # dotfiles.timeZone = "UTC";
+  # dotfiles.linger = true;
+  # dotfiles.passwordlessSudo = false;
+  # dotfiles.enableSyncthing = false;
+
+  # Set an initial password only in your local copy, never in a public repo:
+  # dotfiles.initialPassword = "change-me";
+}

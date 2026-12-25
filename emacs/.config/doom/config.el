@@ -53,15 +53,15 @@
 
 ;; Theme & fonts
 (setq doom-theme 'doom-1337)
-;; SF Mono is macOS-only: without it Emacs errors on every GUI frame with
-;; "Could not find a font on your system: SF Mono", so substitute an installed
-;; Nerd Font elsewhere (Windows exposes Nerd Fonts v3's abbreviated names).
+;; Use Noto Sans on Linux/macOS; Windows uses an installed Nerd Font (Windows
+;; exposes Nerd Fonts v3's abbreviated names). Emacs errors on GUI frames if the
+;; requested family is not installed.
 ;;
 ;; Termux has no GUI frames and no fontconfig family of that name; the terminal
 ;; supplies the typeface (see ~/.termux/font.ttf).  A `font-spec' there would
 ;; only risk an error, so skip the whole block on Termux.
 (unless my/termux-p
-  (let ((my/font-family (if (featurep :system 'windows) "JetBrainsMono NFM" "SF Mono")))
+  (let ((my/font-family (if (featurep :system 'windows) "JetBrainsMono NFM" "Noto Sans")))
     (setq doom-font (font-spec :family my/font-family :size 14)
           doom-variable-pitch-font (font-spec :family my/font-family :size 16))))
 
@@ -78,6 +78,18 @@
       (if (featurep :system 'windows)
           "JetBrainsMono NFM"                 ; i.e. "… Nerd Font Mono"
         "JetBrainsMono Nerd Font Mono"))
+
+;; Braille patterns (U+2800–U+28FF) — used by the Kasane Teto dashboard
+;; banner. Noto Sans has no Braille glyphs, and the Symbols 2 fallback has
+;; different cell geometry; keep Braille on the installed monospace Nerd Font.
+;; Run this after Doom's ui/unicode module (which calls unicode-fonts-setup
+;; from after-setting-font-hook and would otherwise override the mapping).
+(defun my/use-nerd-font-for-braille ()
+  "Use the monospace Nerd Font for Braille patterns."
+  (when (and (not my/termux-p) (fboundp 'set-fontset-font))
+    (set-fontset-font t '(#x2800 . #x28ff) nerd-icons-font-family)))
+
+(add-hook 'after-setting-font-hook #'my/use-nerd-font-for-braille 50)
 ;; `set-fontset-font' only exists in builds with a GUI font backend, so this
 ;; must also be gated on `fboundp' for a terminal-only Emacs.
 (unless (or my/termux-p (not (fboundp 'set-fontset-font)))
@@ -146,7 +158,7 @@
   ;; LaTeX document, and org renders them at
   ;;   px = <process :image-size-adjust> * :scale * display-dpi * 10pt / 72.27
   ;; (dvisvgm's adjust is 1.7; your display reports ~76dpi while Emacs sizes
-  ;; the 14px SF Mono font against a 96dpi assumption).  So instead of a magic
+  ;; the 14px Noto Sans font against a 96dpi assumption).  So instead of a magic
   ;; constant, derive :scale from the actual default-face pixel size each time
   ;; previews are rendered — they always match the buffer text, and track
   ;; font-size changes automatically.

@@ -34,7 +34,7 @@ Windows counterpart to `run.sh`. It:
 Options: `-Yes` (non-interactive), `-Packages emacs,zsh`, `-NoEmacs`,
 `-NoDaemon`, `-NoShortcuts`, `-NoFont`, `-DryRun`, `-Force`.
 
-Only `emacs`, `kitty`, `zsh` and `dot-pi` make sense on Windows; `hypr`,
+Only `emacs`, `kitty` and `zsh` make sense on Windows; `hypr`,
 `hypryou`, `kde`, `waybar`, `keyd` and the xdg-desktop-portal packages are
 Linux-only.
 
@@ -160,9 +160,9 @@ The command also enables the `emacs-focus` KWin script. The script activates a
 new Emacs frame. The Emacs daemon creates each frame, so KWin cannot link the
 frame to the `emacsclient` launch and leaves the frame behind the active window.
 
-## Coding Agents
+## NixOS
 
-The `dot-pi` package stows pi's config to `~/.pi/agent/settings.json`, the global rules in `~/.pi/agent/APPEND_SYSTEM.md`, and the `ship-quality` workflow skill (requires `--dotfiles`). opencode's config lives in `~/.config/opencode/` and is **not** stowed (it holds secrets — see below). See [coding-agent-setup.md](coding-agent-setup.md) for details, pinned packages, the project-skills loading rule, and what's deliberately not stowed.
+Shared NixOS modules live in `nixos/` with a root `flake.nix`; they are not a stow package. See [nixos/README.md](nixos/README.md) for usage on a new machine. Machine-specific files stay in `/etc/nixos`.
 
 ## Setup a fresh Arch based distro
 > [!CAUTION]
