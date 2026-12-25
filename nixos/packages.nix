@@ -37,13 +37,13 @@ let
       ];
     };
 
+  # Hex — official prebuilt Linux release, wrapped instead of building from source.
+  hexPrebuilt = pkgs.callPackage ./hex.nix { };
+
   # Epic Games Launcher — official native Linux AppImage (Preview).
   # To bump: `curl -sI` the following URL and follow the `location:` redirect
   # to the /Builds/EGLv2/<version>/Linux/ AppImage, then update version + hash.
   #   https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncher-x86_64.AppImage
-  # Hex — official prebuilt Linux release, wrapped instead of building from source.
-  hexPrebuilt = pkgs.callPackage ./hex.nix { };
-
   epicGamesLauncher =
     let
       version = "0.139.0+g4a988bb";
